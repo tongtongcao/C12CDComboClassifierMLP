@@ -164,7 +164,7 @@ def main():
     pos_weight = num_neg / num_pos
 
     # Paths
-    feature_stats_path_out = os.path.join(outDir, "feature_stats_{end_name}.json")
+    feature_stats_path_out = os.path.join(outDir, f"feature_stats_{end_name}.json")
     BASE_DIR = Path(__file__).resolve().parent
     NETS_DIR = BASE_DIR / "nets"
 
@@ -342,7 +342,7 @@ def main():
         # Save TorchScript model
         model.to("cpu")
         scripted_model = torch.jit.script(model)
-        model_path = (f"{outDir}/combo_classifer_mlp_{end_name}.pt")
+        model_path = (f"{outDir}/combo_classifier_mlp_{end_name}.pt")
         scripted_model.save(model_path)
         print(f"Saved model to: {model_path}")
 
