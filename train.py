@@ -202,7 +202,7 @@ def main():
                 print(f"Layer {layer + 1:2d}: {n_valid} valid / {len(train_features)} total ({100.0 * n_valid / len(train_features):.2f}%)")
 
                 # Calculate statistics for six endpoint coordinates using ONLY valid measurements.
-                for j in range(4):
+                for j in range(3):
                     i = start + j
                     valid_values = train_features[valid_mask,i]
                     if len(valid_values) == 0:
@@ -216,6 +216,10 @@ def main():
 
                     norm_stats[f"in_mean_{i}"] = float(mean)
                     norm_stats[f"in_std_{i}"] = float(std)
+
+                # Layer normalization
+                norm_stats[f"in_mean_{start + 3}"] = 1.0
+                norm_stats[f"in_std_{start + 3}"] = 8.0
             else:
                 start = 3*5 + (layer-3) * 4
                 mask_index = start + 3
@@ -227,7 +231,7 @@ def main():
                     f"Layer {layer + 1:2d}: {n_valid} valid / {len(train_features)} total ({100.0 * n_valid / len(train_features):.2f}%)")
 
                 # Calculate statistics for six endpoint coordinates using ONLY valid measurements.
-                for j in range(3):
+                for j in range(2):
                     i = start + j
                     valid_values = train_features[valid_mask, i]
                     if len(valid_values) == 0:
@@ -241,6 +245,10 @@ def main():
 
                     norm_stats[f"in_mean_{i}"] = float(mean)
                     norm_stats[f"in_std_{i}"] = float(std)
+
+                # Layer normalization
+                norm_stats[f"in_mean_{start + 2}"] = 1.0
+                norm_stats[f"in_std_{start + 2}"] = 8.0
 
             # Mask itself is NOT normalized
             norm_stats[f"in_mean_{mask_index}"] = 0.0
